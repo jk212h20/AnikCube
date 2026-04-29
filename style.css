@@ -1,0 +1,390 @@
+/* === Reset & Base === */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a0a;
+    color: #e0d5c4;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* === Three.js Canvas === */
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+#canvas-container canvas {
+    display: block;
+}
+
+/* === Overlay UI === */
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#overlay > * {
+    pointer-events: auto;
+}
+
+/* === Header === */
+header {
+    text-align: center;
+    padding: 2rem 1.5rem 1rem;
+    pointer-events: none;
+}
+
+.location {
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #8a6d4b;
+    margin-bottom: 0.5rem;
+}
+
+h1 {
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: #f7931a;
+    line-height: 1.4;
+}
+
+h1 .subtitle {
+    display: block;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #8a6d4b;
+    margin-top: 0.2rem;
+    letter-spacing: 0.02em;
+}
+
+/* === Controls === */
+#controls {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+}
+
+.halving-control {
+    background: rgba(20, 18, 14, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(247, 147, 26, 0.15);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    text-align: center;
+    min-width: 280px;
+}
+
+.halving-control label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8a6d4b;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.slider-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#halving-slider {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 3px;
+    background: rgba(247, 147, 26, 0.2);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+#halving-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #f7931a;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(247, 147, 26, 0.4);
+    transition: box-shadow 0.2s;
+}
+
+#halving-slider::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 16px rgba(247, 147, 26, 0.6);
+}
+
+#halving-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #f7931a;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 0 8px rgba(247, 147, 26, 0.4);
+}
+
+#halving-label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #f7931a;
+    min-width: 1.2em;
+    text-align: center;
+}
+
+.halving-desc {
+    font-size: 0.75rem;
+    color: #6b6050;
+    margin-top: 0.4rem;
+    font-style: italic;
+}
+
+/* === Info Toggle Button === */
+#info-toggle {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(247, 147, 26, 0.3);
+    background: rgba(20, 18, 14, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #f7931a;
+    font-size: 1rem;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 30;
+}
+
+#info-toggle:hover {
+    background: rgba(247, 147, 26, 0.15);
+    border-color: rgba(247, 147, 26, 0.5);
+}
+
+/* === Info Panel === */
+#info-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 420px;
+    max-width: 90vw;
+    height: 100vh;
+    background: rgba(14, 12, 10, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-left: 1px solid rgba(247, 147, 26, 0.1);
+    z-index: 25;
+    overflow-y: auto;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+    transform: translateX(0);
+    opacity: 1;
+}
+
+#info-panel.hidden {
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.info-content {
+    padding: 3rem 2rem 2rem;
+    position: relative;
+}
+
+#info-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(247, 147, 26, 0.2);
+    background: transparent;
+    color: #8a6d4b;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#info-close:hover {
+    color: #f7931a;
+    border-color: rgba(247, 147, 26, 0.4);
+}
+
+.info-content h2 {
+    font-size: 2rem;
+    font-weight: 400;
+    color: #f7931a;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+}
+
+.info-content p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    color: #b8ad9c;
+}
+
+.info-content em {
+    color: #f7931a;
+    font-style: italic;
+}
+
+.info-content strong {
+    color: #e0d5c4;
+    font-weight: 600;
+}
+
+/* Math block */
+.math-block {
+    background: rgba(247, 147, 26, 0.05);
+    border: 1px solid rgba(247, 147, 26, 0.12);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+    font-family: 'Courier New', monospace;
+}
+
+.math-block p {
+    font-size: 0.85rem;
+    color: #f7931a;
+    margin-bottom: 0.3rem;
+    line-height: 1.6;
+}
+
+.math-block p:last-child {
+    margin-bottom: 0;
+}
+
+/* Halving table */
+.halving-table {
+    margin: 1.5rem 0;
+    overflow-x: auto;
+}
+
+.halving-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+
+.halving-table th {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #8a6d4b;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(247, 147, 26, 0.15);
+}
+
+.halving-table td {
+    padding: 0.4rem 0.75rem;
+    color: #b8ad9c;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.halving-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Contact */
+.contact {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(247, 147, 26, 0.1);
+}
+
+.contact p {
+    font-size: 0.85rem;
+}
+
+.contact a {
+    color: #f7931a;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(247, 147, 26, 0.3);
+    transition: border-color 0.2s;
+}
+
+.contact a:hover {
+    border-color: #f7931a;
+}
+
+/* === Scrollbar === */
+#info-panel::-webkit-scrollbar {
+    width: 4px;
+}
+
+#info-panel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#info-panel::-webkit-scrollbar-thumb {
+    background: rgba(247, 147, 26, 0.2);
+    border-radius: 2px;
+}
+
+/* === Responsive === */
+@media (max-width: 600px) {
+    header {
+        padding: 1.2rem 1rem 0.5rem;
+    }
+
+    .location {
+        font-size: 0.65rem;
+    }
+
+    h1 {
+        font-size: 1.2rem;
+    }
+
+    h1 .subtitle {
+        font-size: 0.75rem;
+    }
+
+    .halving-control {
+        min-width: 240px;
+        padding: 0.75rem 1rem;
+    }
+
+    #controls {
+        bottom: 1.2rem;
+    }
+
+    .info-content {
+        padding: 2.5rem 1.5rem 1.5rem;
+    }
+}

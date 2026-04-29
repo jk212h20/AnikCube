@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Whole Entire Universe (graphic version) – Anik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="overlay">
+        <header>
+            <p class="location">Lugano, Switzerland &mdash; October 24/25 2025</p>
+            <h1>The Whole Entire Universe<span class="subtitle">(graphic version)</span></h1>
+        </header>
+
+        <button id="info-toggle" aria-label="Toggle info panel">?</button>
+
+        <div id="info-panel" class="hidden">
+            <div class="info-content">
+                <button id="info-close" aria-label="Close info panel">&times;</button>
+
+                <h2>21,000,000</h2>
+
+                <p>The first ever depiction of 21 million, and one of the most literal Bitcoin artworks that can be made. The first iteration of a larger series that will include oil paintings, digital prints, sculptures, and other media.</p>
+
+                <p>Anik wanted to make an artwork showing <em>'21 million of something'</em>, and his wife, herself an artist and jeweller, suggested a cube of beads, as they were one of the first forms of currency to be used.</p>
+
+                <p>21 million was clearly not a number that would fit neatly into a cube, so Anik looked for a way by which they could. He found that a cube of <strong>276 × 276 × 276</strong> would give a number of <strong>21,024,576</strong> – 24,576 too many.</p>
+
+                <p>However, this number coincidentally divided exactly by 6, allowing him to remove <strong>4,096 beads</strong> from each of the cube's six sides to achieve the exact <strong>21,000,000</strong>.</p>
+
+                <div class="math-block">
+                    <p>276³ = 21,024,576</p>
+                    <p>21,024,576 − 21,000,000 = 24,576</p>
+                    <p>24,576 ÷ 6 = 4,096</p>
+                    <p>√4,096 = 64 = 2⁶</p>
+                </div>
+
+                <p>Not only did 4,096 have a square root, but that square root was <strong>64 – a power of 2</strong>, meaning he could allow those 'removed square areas' to simultaneously halve in size while exponentially growing in number.</p>
+
+                <p>This conveys an incredible hidden mathematical elegance within the number 21,000,000 and the cube image which is so ubiquitous to Bitcoin, visually portraying not only the <em>halving process</em>, but also the <em>exponential growth</em> which the halving mechanism enables.</p>
+
+                <div class="halving-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Level</th>
+                                <th>Count</th>
+                                <th>Size</th>
+                                <th>Total removed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0</td><td>1</td><td>64 × 64</td><td>4,096</td></tr>
+                            <tr><td>1</td><td>4</td><td>32 × 32</td><td>4,096</td></tr>
+                            <tr><td>2</td><td>16</td><td>16 × 16</td><td>4,096</td></tr>
+                            <tr><td>3</td><td>64</td><td>8 × 8</td><td>4,096</td></tr>
+                            <tr><td>4</td><td>256</td><td>4 × 4</td><td>4,096</td></tr>
+                            <tr><td>5</td><td>1,024</td><td>2 × 2</td><td>4,096</td></tr>
+                            <tr><td>6</td><td>4,096</td><td>1 × 1</td><td>4,096</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="contact">
+                    <p>These drawings are for sale at <strong>0.1 BTC</strong> each, with free worldwide shipping.</p>
+                    <p>Contact <a href="mailto:anik369@mailfence.com">anik369@mailfence.com</a> for enquiries.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
